@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Competitive Test Factory | Mr. Shakeel</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head><body>
+<header><div><h1>Online Competitive Test Factory</h1><p>Presented by <b>Mr. Shakeel</b></p></div><div class="head-actions"><button onclick="setLang('hi')">हिन्दी</button><button onclick="setLang('en')">English</button><button class="secondary" onclick="show('admin')">Admin Login</button></div></header>
+<main>
+<section id="home" class="panel"><h2 data-hi="मुफ्त ऑनलाइन प्रतियोगी परीक्षा टेस्ट" data-en="Free Online Competitive Exam Tests">मुफ्त ऑनलाइन प्रतियोगी परीक्षा टेस्ट</h2><p data-hi="SSC, Railway, Police, Army, BPSC, UPSC, Bihar Daroga और अन्य परीक्षाओं के टॉपिक-वाइज टेस्ट दें।" data-en="Take topic-wise tests for SSC, Railway, Police, Army, BPSC, UPSC, Bihar Daroga and more.">SSC, Railway, Police, Army, BPSC, UPSC, Bihar Daroga और अन्य परीक्षाओं के टॉपिक-वाइज टेस्ट दें।</p><div class="grid"><div><label data-hi="परीक्षा चुनें" data-en="Choose exam">परीक्षा चुनें</label><select id="examSelect"></select></div><div><label data-hi="टॉपिक चुनें" data-en="Choose topic">टॉपिक चुनें</label><select id="topicSelect"></select></div></div><button onclick="startTest()" data-hi="टेस्ट शुरू करें" data-en="Start Test">टेस्ट शुरू करें</button><div id="quiz"></div><div id="score"></div><p id="status" class="muted"></p></section>
+<section id="admin" class="panel hidden"><h2>Admin Login · Mr. Shakeel</h2><div id="loginBox"><label>Email</label><input id="email" type="email" placeholder="Your admin email"><label>Password</label><input id="password" type="password" placeholder="Your password"><button onclick="login()">Login</button><p class="muted">Only the pre-authorized admin account can manage website content.</p></div>
+<div id="adminPanel" class="hidden"><div class="bar"><b>Admin Dashboard</b><button class="secondary" onclick="logout()">Logout</button></div>
+<h3>Add exam category</h3><div class="grid"><input id="examHi" placeholder="Exam name (Hindi)"><input id="examEn" placeholder="Exam name (English)"></div><button onclick="addExam()">Add exam</button>
+<h3>Add topic</h3><select id="adminExam"></select><div class="grid"><input id="topicHi" placeholder="Topic name (Hindi)"><input id="topicEn" placeholder="Topic name (English)"></div><button onclick="addTopic()">Add topic</button>
+<h3>Add question</h3><select id="adminTopic"></select><div class="grid"><textarea id="qHi" placeholder="Question (Hindi)"></textarea><textarea id="qEn" placeholder="Question (English)"></textarea></div><div id="opts" class="grid"></div><label>Correct option</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select><button onclick="addQuestion()">Save question</button>
+<h3>Manage questions</h3><select id="manageTopic" onchange="loadAdminQuestions()"></select><div id="questionList"></div>
+</div><p id="adminMsg" class="muted"></p></section>
+</main><footer>© <span id="year"></span> Online Competitive Test Factory · Mr. Shakeel</footer>
+<script src="app.js"></script></body></html>
